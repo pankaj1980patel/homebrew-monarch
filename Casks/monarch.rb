@@ -12,29 +12,33 @@ cask "monarch" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "Monarch.app"
   # `monarch <action>` in a terminal, Raycast, Alfred or Shortcuts (the app's own binary, run with a command).
   binary "#{appdir}/Monarch.app/Contents/MacOS/Monarch", target: "monarch"
 
-  uninstall quit:      "dev.monarch.Monarch",
-            launchctl: "dev.monarch.Monarch.agent"
+  # Not notarized yet: clear the "downloaded from the internet" mark so macOS opens it without
+  # the "could not verify" dialog. Only for installs from this tap, which the user has trusted.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Monarch.app"]
+  end
+
+  uninstall launchctl: "dev.monarch.Monarch.agent",
+            quit:      "dev.monarch.Monarch"
 
   # The OCR helper's files are shared with Monarch Shot; it makes them again when needed.
   zap trash: [
-    "~/Library/Application Support/Monarch",
     "~/Library/Application Support/Monarch OCR",
+    "~/Library/Application Support/Monarch",
     "~/Library/Caches/dev.monarch.Monarch",
     "~/Library/Caches/dev.monarch.OCR",
-    "~/Library/Logs/Monarch",
     "~/Library/Logs/Monarch OCR",
+    "~/Library/Logs/Monarch",
   ]
 
   caveats <<~EOS
-    Monarch isn't notarized yet. If macOS refuses to open it, run:
-      xattr -dr com.apple.quarantine "#{appdir}/Monarch.app"
-
-    Then allow Monarch in System Settings → Privacy & Security → Accessibility.
+    Allow Monarch in System Settings → Privacy & Security → Accessibility.
   EOS
 end

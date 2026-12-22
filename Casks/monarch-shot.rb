@@ -12,9 +12,16 @@ cask "monarch-shot" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "Monarch Shot.app"
+
+  # Not notarized yet: clear the "downloaded from the internet" mark so macOS opens it without
+  # the "could not verify" dialog. Only for installs from this tap, which the user has trusted.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Monarch Shot.app"]
+  end
 
   uninstall quit: "dev.monarch.Shot"
 
@@ -29,10 +36,7 @@ cask "monarch-shot" do
   ]
 
   caveats <<~EOS
-    Monarch Shot isn't notarized yet. If macOS refuses to open it, run:
-      xattr -dr com.apple.quarantine "#{appdir}/Monarch Shot.app"
-
-    Then allow it in System Settings → Privacy & Security → Screen & System Audio Recording.
+    Allow it in System Settings → Privacy & Security → Screen & System Audio Recording.
     If Monarch is installed and running, Monarch Shot stays out of the way and Monarch takes the screenshots.
   EOS
 end

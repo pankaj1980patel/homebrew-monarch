@@ -4,7 +4,7 @@ cask "monarch-displays" do
 
   url "https://github.com/pankaj1980patel/monarch/releases/download/v#{version}/MonarchDisplays-#{version}.zip"
   name "Monarch Displays"
-  desc "Brightness slider for every display, with Auto Brightness that follows the Mac"
+  desc "Brightness slider for every display, with Auto Brightness that follows the built-in display"
   homepage "https://github.com/pankaj1980patel/monarch"
 
   livecheck do
@@ -12,9 +12,16 @@ cask "monarch-displays" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "Monarch Displays.app"
+
+  # Not notarized yet: clear the "downloaded from the internet" mark so macOS opens it without
+  # the "could not verify" dialog. Only for installs from this tap, which the user has trusted.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Monarch Displays.app"]
+  end
 
   uninstall quit: "dev.monarch.Displays"
 
@@ -24,9 +31,6 @@ cask "monarch-displays" do
   ]
 
   caveats <<~EOS
-    Monarch Displays isn't notarized yet. If macOS refuses to open it, run:
-      xattr -dr com.apple.quarantine "#{appdir}/Monarch Displays.app"
-
     If Monarch is installed and running, Monarch Displays stays out of the way and Monarch's brightness controls are used.
   EOS
 end
