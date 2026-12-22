@@ -23,7 +23,7 @@ Use the full name: Homebrew's own `monarch` cask is a different app.
 | Cask | App | Permission to allow |
 |---|---|---|
 | `monarch` | Monarch: window manager, with screenshots and display brightness built in | Accessibility |
-| `monarch-shot` | Monarch Shot: screenshots (annotate, pin, copy text, scrolling capture) | Screen & System Audio Recording |
+| `monarch-shot` | Monarch Shot: screenshots (annotate, pin, copy text, scrolling capture); keys changed in **Keyboard Shortcuts…** in its menu | Screen & System Audio Recording |
 | `monarch-displays` | Monarch Displays: brightness sliders for every display, and Auto Brightness | None |
 
 Monarch already includes screenshots and brightness. Monarch Shot and Monarch Displays are for when you don't want the window manager; if you install them next to Monarch, they stay out of the way while Monarch runs.
