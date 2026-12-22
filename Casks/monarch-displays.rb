@@ -1,6 +1,6 @@
 cask "monarch-displays" do
-  version "0.1.2"
-  sha256 "a97e9dc454ea917b882d5a0a9d450c1239afa17ffa3cad7b5e558acd100b316b"
+  version "0.1.3"
+  sha256 "1b3143f2f744e35e7b6cd0ddb18bb8bec28eca4c36e188eacd3b765cb213311b"
 
   url "https://github.com/pankaj1980patel/monarch/releases/download/v#{version}/MonarchDisplays-#{version}.zip"
   name "Monarch Displays"
