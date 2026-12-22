@@ -15,7 +15,7 @@ brew install --cask pankaj1980patel/monarch/monarch
 
 Use the full name: Homebrew's own `monarch` cask is a different app.
 
-Homebrew 7 loads casks only from taps you trust. If `brew trust` says the tap isn't there yet, run `brew tap pankaj1980patel/monarch` first. On older Homebrew, skip that step.
+Homebrew 7 loads casks only from taps you trust, so `brew trust` comes first (once). Older Homebrew has no `brew trust`: skip that line.
 
 The apps aren't notarized yet. If macOS refuses to open one, run `xattr -dr com.apple.quarantine "/Applications/Monarch.app"` (or the app's own name).
 
