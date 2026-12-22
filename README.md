@@ -32,20 +32,60 @@ Allow each permission in System Settings → Privacy & Security.
 
 ## First launch
 
-The apps aren't notarized yet. If macOS refuses to open one, run:
+Apps installed from this tap open without macOS's "could not verify" warning. They aren't notarized by Apple yet, so each cask clears the "downloaded from the internet" mark after installing, which is what that warning checks.
+
+A zip downloaded by hand from the [releases page](https://github.com/pankaj1980patel/monarch/releases/latest) still gets the warning the first time. Open the app once, then click **Open Anyway** in System Settings → Privacy & Security, or run:
 
 ```sh
 xattr -dr com.apple.quarantine "/Applications/Monarch.app"           # or "Monarch Shot.app", "Monarch Displays.app"
 ```
 
-## Update and uninstall
+## Update
 
 ```sh
-brew upgrade --cask pankaj1980patel/monarch/monarch
-brew uninstall --cask pankaj1980patel/monarch/monarch
-brew uninstall --cask --zap pankaj1980patel/monarch/monarch          # also removes settings, caches and logs
+brew upgrade --cask pankaj1980patel/monarch/monarch pankaj1980patel/monarch/monarch-shot pankaj1980patel/monarch/monarch-displays
 ```
 
-The same works for `monarch-shot` and `monarch-displays`.
+(`brew upgrade --cask` with no names updates every cask you have.)
+
+## Uninstall
+
+```sh
+brew uninstall --cask pankaj1980patel/monarch/monarch
+brew uninstall --cask pankaj1980patel/monarch/monarch-shot
+brew uninstall --cask pankaj1980patel/monarch/monarch-displays
+```
+
+Add `--zap` to also delete the app's settings, caches and logs (for Monarch that includes your `config.jsonc`):
+
+```sh
+brew uninstall --cask --zap pankaj1980patel/monarch/monarch
+brew uninstall --cask --zap pankaj1980patel/monarch/monarch-shot
+brew uninstall --cask --zap pankaj1980patel/monarch/monarch-displays
+```
+
+Then, if you want the tap gone too:
+
+```sh
+brew untrust pankaj1980patel/monarch
+brew untap pankaj1980patel/monarch
+```
+
+Without Homebrew: turn off **Launch at Login** in the app's menu bar menu, quit it, and move it from Applications to the Bin. To delete its files as well:
+
+```sh
+# Monarch
+rm -rf ~/Library/Application\ Support/Monarch ~/Library/Caches/dev.monarch.Monarch ~/Library/Logs/Monarch
+defaults delete dev.monarch.Monarch
+sudo rm -f /usr/local/bin/monarch /opt/homebrew/bin/monarch     # only if you linked the monarch command yourself
+# Monarch Shot
+rm -rf ~/Library/Caches/dev.monarch.Shot ~/Library/Logs/Monarch\ Shot
+defaults delete dev.monarch.Shot
+# Monarch Displays
+rm -rf ~/Library/Logs/Monarch\ Displays
+defaults delete dev.monarch.Displays
+# The text reader Monarch and Monarch Shot share (once neither is installed)
+rm -rf ~/Library/Application\ Support/Monarch\ OCR ~/Library/Caches/dev.monarch.OCR ~/Library/Logs/Monarch\ OCR
+```
 
 The apps, their source and their releases are in [pankaj1980patel/monarch](https://github.com/pankaj1980patel/monarch).

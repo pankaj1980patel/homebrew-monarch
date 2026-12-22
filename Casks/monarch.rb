@@ -39,6 +39,7 @@ cask "monarch" do
     "~/Library/Caches/dev.monarch.OCR",
     "~/Library/Logs/Monarch OCR",
     "~/Library/Logs/Monarch",
+    "~/Library/Preferences/dev.monarch.Monarch.plist",
   ]
 
   caveats <<~EOS
