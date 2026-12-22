@@ -20,9 +20,12 @@ cask "monarch" do
 
   # Not notarized yet: clear the "downloaded from the internet" mark so macOS opens it without
   # the "could not verify" dialog. Only for installs from this tap, which the user has trusted.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Monarch.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "Monarch.app"],
+        chdir:          "{{appdir}}",
+        writable_paths: ["{{appdir}}/Monarch.app"],
+        must_succeed:   false
   end
 
   uninstall launchctl: "dev.monarch.Monarch.agent",

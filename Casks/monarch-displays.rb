@@ -4,7 +4,7 @@ cask "monarch-displays" do
 
   url "https://github.com/pankaj1980patel/monarch/releases/download/v#{version}/MonarchDisplays-#{version}.zip"
   name "Monarch Displays"
-  desc "Brightness slider for every display, with Auto Brightness that follows the built-in display"
+  desc "Brightness slider for every display, with Auto Brightness"
   homepage "https://github.com/pankaj1980patel/monarch"
 
   livecheck do
@@ -18,9 +18,12 @@ cask "monarch-displays" do
 
   # Not notarized yet: clear the "downloaded from the internet" mark so macOS opens it without
   # the "could not verify" dialog. Only for installs from this tap, which the user has trusted.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Monarch Displays.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "Monarch Displays.app"],
+        chdir:          "{{appdir}}",
+        writable_paths: ["{{appdir}}/Monarch Displays.app"],
+        must_succeed:   false
   end
 
   uninstall quit: "dev.monarch.Displays"
