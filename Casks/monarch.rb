@@ -1,6 +1,6 @@
 cask "monarch" do
-  version "0.1.4"
-  sha256 "d237385158e7e96ab8216efbb27c94f3072c1e04ba4a64a854ea9f2599d8836a"
+  version "0.1.5"
+  sha256 "2128e8d0aedfe325dc6b002ce8657e805695bbca5935dff731da8c44213929d8"
 
   url "https://github.com/pankaj1980patel/monarch/releases/download/v#{version}/Monarch-#{version}.zip"
   name "Monarch"
