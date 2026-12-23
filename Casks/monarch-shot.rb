@@ -1,6 +1,6 @@
 cask "monarch-shot" do
-  version "0.1.3"
-  sha256 "b5cbae5a3e4de21ef4019283105d11a34e8abb93a3d6c793522864e85307e089"
+  version "0.1.4"
+  sha256 "5062960a66dae1f220567896887e25fbf41adae09b734cb613774a03372a613b"
 
   url "https://github.com/pankaj1980patel/monarch/releases/download/v#{version}/MonarchShot-#{version}.zip"
   name "Monarch Shot"
